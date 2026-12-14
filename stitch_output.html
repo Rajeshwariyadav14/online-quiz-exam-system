@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Global Leaderboard | QuizPro Premium</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@400;600&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e3e2e2",
+                        "on-tertiary": "#4c2700",
+                        "on-secondary": "#2f3131",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#31394d",
+                        "on-surface": "#dae2fd",
+                        "on-primary": "#3a3000",
+                        "secondary-container": "#484949",
+                        "tertiary-container": "#ffd1ac",
+                        "on-background": "#dae2fd",
+                        "secondary": "#c6c6c6",
+                        "on-primary-fixed-variant": "#544600",
+                        "primary-fixed": "#ffe16d",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#283044",
+                        "surface": "#0b1326",
+                        "on-tertiary-fixed": "#2e1500",
+                        "on-primary-fixed": "#221b00",
+                        "tertiary-fixed": "#ffdcc1",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#d0c6ab",
+                        "surface-container-highest": "#2d3449",
+                        "surface-tint": "#e9c400",
+                        "surface-dim": "#0b1326",
+                        "primary-fixed-dim": "#e9c400",
+                        "on-secondary-fixed-variant": "#464747",
+                        "outline-variant": "#4d4732",
+                        "tertiary": "#fff4ee",
+                        "surface-container-low": "#131b2e",
+                        "on-secondary-container": "#b8b8b8",
+                        "outline": "#999077",
+                        "surface-container": "#171f33",
+                        "inverse-primary": "#705d00",
+                        "surface-variant": "#2d3449",
+                        "surface-container-lowest": "#060e20",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "primary-container": "#ffd700",
+                        "tertiary-fixed-dim": "#ffb779",
+                        "inverse-surface": "#dae2fd",
+                        "surface-container-high": "#222a3d",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-primary-container": "#705e00",
+                        "on-error": "#690005",
+                        "background": "#0b1326",
+                        "on-tertiary-container": "#8f4f00",
+                        "primary": "#fff6df",
+                        "on-tertiary-fixed-variant": "#6c3a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1200px",
+                        "stack-sm": "0.5rem",
+                        "margin-desktop": "2.5rem",
+                        "stack-lg": "2rem",
+                        "gutter": "1.5rem",
+                        "stack-md": "1rem",
+                        "margin-mobile": "1rem"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Geist"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "title-md": ["18px", { "lineHeight": "1.5", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at top center, #171f33 0%, #060e20 100%);
+            overscroll-behavior-y: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gold-glow { box-shadow: 0 0 25px rgba(233, 196, 0, 0.3); border-color: rgba(233, 196, 0, 0.5); }
+        .silver-glow { box-shadow: 0 0 20px rgba(198, 198, 198, 0.2); border-color: rgba(198, 198, 198, 0.4); }
+        .bronze-glow { box-shadow: 0 0 15px rgba(255, 183, 121, 0.2); border-color: rgba(255, 183, 121, 0.4); }
+        .active-user-row {
+            background: rgba(233, 196, 0, 0.1);
+            border-left: 3px solid #e9c400;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface font-body-md min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/10 backdrop-blur-md border-b border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-2xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="leaderboard">leaderboard</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Global Rank #42</h1>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary-fixed-dim overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional digital portrait of a high-achieving student in a premium quiz app, featuring clean lines, modern lighting, and a sophisticated aesthetic. The character exudes intelligence and competitiveness, set against a blurred dark blue technology-themed background that maintains the premium glassmorphism visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzsFJ_9D4h58oRCG0ON57IOhmIcfxAgZBEj-4qEg3_4abrapmqQfY7-dYUEG13ns7ch6usZedCxCENUnGoFPLxwKm-QBsqyOqQ1AHkcThSOFB76pz6ijnfLRA6mzSW0yzrTR3a8G4YpuTgfAsR7uZY-Lx4w1qRaOjqDd51hpa-YqLNgrZLumH5Gmo2Z4pZmtByf4b1tItuJMlWoKBQTIlzw3MBzfPcZ1PUxpieL16gV79wM_egpBTUVvfhA50tiDgTVhaePbdXf0EY"/>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-24 px-margin-mobile max-w-2xl mx-auto overflow-x-hidden">
+<!-- Podium Section -->
+<section class="flex items-end justify-center gap-2 mb-10 h-72">
+<!-- Rank 2 -->
+<div class="flex-1 flex flex-col items-center">
+<div class="glass-card silver-glow w-full rounded-xl pt-6 pb-4 px-2 flex flex-col items-center relative overflow-hidden h-48 group active:scale-95 duration-200">
+<div class="absolute top-0 right-0 p-1 bg-secondary text-on-secondary font-bold text-xs rounded-bl-lg">#2</div>
+<div class="w-16 h-16 rounded-full border-2 border-secondary overflow-hidden mb-2">
+<img alt="Player" class="w-full h-full object-cover" data-alt="A detailed digital illustration of a young male avatar with silver-toned aesthetic highlights. The style is modern and minimalist, consistent with high-end mobile interface design. The avatar is set within a glowing silver frame, conveying a second-place prestige in a competitive gaming or educational environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXXDXhP2dSaI5V-JTgxeEG4Pumgwg7f13rhEXbtxX9qj-3jfx41SDW6m-fS5pvl7RyTTRLj4oLcacDrGo79ZQamN5xUrM9PdmWbDYnTASgute9w_3MvZzBrBp6qTkCrgNKJ6UOMKRzq5bQ8ouFdPtSyJe0suRRTfCRKaaDENM3XCijjjlWGfMNt_fJvhn_6kMKu3xzva9s3SKPdYNrFQBMthEtSx9HGwtYdD33R3-jre85YONaARgSsCCjvRuadIR9YLbhoXBfd0kr"/>
+</div>
+<p class="font-title-md text-secondary truncate w-full text-center">Alex.P</p>
+<p class="font-label-sm text-on-surface-variant">14,820</p>
+</div>
+</div>
+<!-- Rank 1 -->
+<div class="flex-1 flex flex-col items-center">
+<div class="glass-card gold-glow w-full rounded-2xl pt-8 pb-6 px-2 flex flex-col items-center relative overflow-hidden h-60 border-t-2 border-primary-fixed-dim group active:scale-95 duration-200">
+<div class="absolute top-0 right-0 p-1.5 bg-primary-fixed-dim text-on-primary-fixed font-bold text-sm rounded-bl-lg">#1</div>
+<div class="w-20 h-20 rounded-full border-4 border-primary-fixed-dim overflow-hidden mb-3 shadow-[0_0_15px_rgba(233,196,0,0.5)]">
+<img alt="Player" class="w-full h-full object-cover" data-alt="A premium digital avatar of a female student leader, illustrated with vibrant gold and yellow accents to signify excellence. The portrait is high-definition, featuring sharp focus and elegant lighting that reflects a prestigious global champion status. The background is a subtle, deep navy gradient with floating digital light particles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK7DT8EnMcQ5uxdQK-aljjL9d3n6IR9SnB8pwsIF0rwWb64IF40Aqw_c7X5gyWOZjapWtxcFBATaIoaXVVYCfTqd5Pf2GTcdRDJcVkjdq0tqoYmKiEqhEVzdXcUg7xygZQvDWqnueDFpM75WAjubDM7E-h8hn4bQM_JEtTSr9QXt-Tev-WTVn7C781Rhz0Ns_rRRKyPGtpG5Bo3YM6KlXlVoM5-J1qBOaKtkmKQ1JTVXBfHoT8oDUKmTYVHEjyoPJOrmBMFYEAgoS-"/>
+</div>
+<p class="font-headline-lg-mobile text-primary-fixed-dim truncate w-full text-center">Sarah J.</p>
+<p class="font-title-md text-primary-fixed">15,400</p>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="flex-1 flex flex-col items-center">
+<div class="glass-card bronze-glow w-full rounded-xl pt-4 pb-3 px-2 flex flex-col items-center relative overflow-hidden h-40 group active:scale-95 duration-200">
+<div class="absolute top-0 right-0 p-1 bg-tertiary-fixed-dim text-on-tertiary-fixed font-bold text-xs rounded-bl-lg">#3</div>
+<div class="w-14 h-14 rounded-full border-2 border-tertiary-fixed-dim overflow-hidden mb-2">
+<img alt="Player" class="w-full h-full object-cover" data-alt="A stylish digital avatar portrait of a student, characterized by warm bronze color tones. The art style is sleek and professional, fitting for a top-tier leaderboard UI. The image uses soft studio lighting and a clean, high-contrast composition to maintain a premium visual standard consistent with digital luxury apps." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXUND5WCTHyaT65AOjTg73fYN93Hh6CcwPb1klWh6kO-QWWgjLMH5HrxsoDBuepUE02uGgitiU_Zg1zfYm3mKNtzbEvJkXFqA7mqcFyknfDQMjiMkV5zP7YklKa8OMoo8754FrChdirM9g2d5vo5WtR7N5mZ7J88FcEj6MftoS3e9N58YEgt0QmxqT_mhfLK-63r01JD6qYa16ihdaowtv7_oXQS_FsyMsUykZ6hg93qnWkGvvb1t9ggb5hle9mO6hZIRKHh2dMZSP"/>
+</div>
+<p class="font-title-md text-tertiary-fixed-dim truncate w-full text-center">Marcus</p>
+<p class="font-label-sm text-on-surface-variant">13,950</p>
+</div>
+</div>
+</section>
+<!-- Stats Labels -->
+<div class="grid grid-cols-12 gap-2 px-4 mb-4 text-on-surface-variant font-label-sm uppercase tracking-widest">
+<div class="col-span-2">Rank</div>
+<div class="col-span-4">Student</div>
+<div class="col-span-2 text-center">Tests</div>
+<div class="col-span-2 text-right">Score</div>
+<div class="col-span-2 text-right">Avg</div>
+</div>
+<!-- Leaderboard List -->
+<div class="space-y-3">
+<!-- Rank 4 -->
+<div class="glass-card rounded-xl p-3 grid grid-cols-12 items-center hover:bg-white/5 transition-colors active:scale-[0.98] duration-200">
+<div class="col-span-2">
+<span class="w-8 h-8 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface font-bold font-label-sm">4</span>
+</div>
+<div class="col-span-4 flex items-center gap-3">
+<img alt="Elena" class="w-8 h-8 rounded-full border border-white/10" data-alt="A minimalist digital avatar of a female student with sleek modern features. High-quality vector-style illustration with a soft focus on the facial features, set against a deep navy glassmorphic background environment suitable for a premium leaderboard row." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyZe_jOBqi5JCzHvgsMwHpCFvcaU4FMUtzpMPlMGAB4sBPHV_HgFLEriMbz_MxDV5aNl6t8YE3QvcZAmxz-FRLIwDobE9lM6vic4_MUaA8StU4t-QDscc8vN6SQJLxI6tWGH28FBNzjPUp09SDrcPlNXGdEtTMZ7nogsJnnGSPhrAnsb976VybZITxEeKnqK41IthoV5vDUsdHQhvTffH-UyqF-TbT5jt0lfnCp1X9mVCuEvF0gDXaclXjXpM_j5j_38FStBQWvJ8A"/>
+<span class="font-title-md text-on-surface truncate">Elena R.</span>
+</div>
+<div class="col-span-2 text-center font-label-sm text-secondary">88</div>
+<div class="col-span-2 text-right font-title-md text-primary">12,940</div>
+<div class="col-span-2 text-right font-label-sm text-tertiary-fixed-dim">98%</div>
+</div>
+<!-- Rank 5 -->
+<div class="glass-card rounded-xl p-3 grid grid-cols-12 items-center hover:bg-white/5 transition-colors active:scale-[0.98] duration-200">
+<div class="col-span-2">
+<span class="w-8 h-8 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface font-bold font-label-sm">5</span>
+</div>
+<div class="col-span-4 flex items-center gap-3">
+<img alt="Ken" class="w-8 h-8 rounded-full border border-white/10" data-alt="A clean, professional digital avatar of a male student in a technology-focused learning app. The visual style is polished and elegant, utilizing a cohesive color palette of blues and greys. The portrait fits seamlessly into a high-stakes competitive leaderboard interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkuiYxrPTX1sVWupwkwJaS0wSxl3I7k0M3d_mjGDVNYwOi195zSRqcKcPSU-tlscByJuDLUOYu0A4I7fHo80OZI6gV97JMCUk4Rl278U1SSvx-kApIhgiSsQoUnlf-4YbtAoIJQvKyNLHo7Ymrx_fdXwI7dBuuPSmW7NAOSI485uBTGQN09_Erx1Q16ee_dXJgUsxsjgdEGJ7TtVaJ9s83we4YKeBT7o3I6PRQiYrOb5WbnHCmyz-G6tTR_yNm48hvvTem-dR5dKjm"/>
+<span class="font-title-md text-on-surface truncate">Ken T.</span>
+</div>
+<div class="col-span-2 text-center font-label-sm text-secondary">74</div>
+<div class="col-span-2 text-right font-title-md text-primary">12,800</div>
+<div class="col-span-2 text-right font-label-sm text-tertiary-fixed-dim">96%</div>
+</div>
+<!-- Dynamic Placeholder Rows -->
+<div class="h-10 flex items-center justify-center py-8">
+<div class="w-1 h-1 bg-white/20 rounded-full mx-1"></div>
+<div class="w-1 h-1 bg-white/20 rounded-full mx-1"></div>
+<div class="w-1 h-1 bg-white/20 rounded-full mx-1"></div>
+</div>
+<!-- User's Highlighted Rank #42 -->
+<div class="glass-card rounded-xl p-3 grid grid-cols-12 items-center active-user-row shadow-[0_0_15px_rgba(233,196,0,0.2)]">
+<div class="col-span-2">
+<span class="w-8 h-8 rounded-full flex items-center justify-center bg-primary-fixed-dim text-on-primary-fixed font-bold font-label-sm">42</span>
+</div>
+<div class="col-span-4 flex items-center gap-3">
+<div class="relative">
+<img alt="Me" class="w-8 h-8 rounded-full border-2 border-primary-fixed-dim" data-alt="A professional digital portrait of a high-achieving student in a premium quiz app, featuring clean lines, modern lighting, and a sophisticated aesthetic. The character exudes intelligence and competitiveness, set against a blurred dark blue technology-themed background that maintains the premium glassmorphism visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcZDawZT02xVW_dMRueg1NaHrmTe3oNX0oo1idyOhnVwHLqwfK-IZ3PFPpif9U3hQl9khKeJGpmnEPtzGvRoUjpcXlI_plSu1JaVXXUrQ-skKEzdJDBzRg0h7g-eWg5b9AXV-VfJGou9yplY1VOfSTRtymDjSypHUWAAqpQGkPmGXiqIBrPbB3mBiZCvL2JM7_QAiAzMpe6mHnz9hQarKJI0-9o0PylQe1fbKDENgSTZQNoGgvUJeyVj_Lf9jIbut7tCBUPP9jNPEg"/>
+<div class="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-surface"></div>
+</div>
+<span class="font-title-md text-primary-fixed-dim font-bold truncate">You (Alpha)</span>
+</div>
+<div class="col-span-2 text-center font-label-sm text-secondary">42</div>
+<div class="col-span-2 text-right font-title-md text-primary">8,400</div>
+<div class="col-span-2 text-right font-label-sm text-tertiary-fixed-dim">94%</div>
+</div>
+<!-- Final Rows -->
+<div class="glass-card rounded-xl p-3 grid grid-cols-12 items-center opacity-70 hover:bg-white/5 transition-colors active:scale-[0.98] duration-200">
+<div class="col-span-2">
+<span class="w-8 h-8 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface font-bold font-label-sm">43</span>
+</div>
+<div class="col-span-4 flex items-center gap-3">
+<img alt="Maya" class="w-8 h-8 rounded-full border border-white/10" data-alt="A sleek digital illustration of a female student avatar for a leaderboard list. The style is modern with soft glows and a vibrant aesthetic that complements the dark mode UI. Every detail from the character design to the background lighting communicates a high-end digital luxury brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0bIAhYgA6EldHRMi5B-W5jIGyvMko6UCgxOJSz9GbRE4dlekIlZ8GIxryAn9RAJmhzpbo26PvytE-qJBLR48y7Gijh77XwZ-IHrb3w4iY-_Edue0DVX_uOu8VDXqiH7ISBETpt0Gnwwc9pEza2h10RAqROA6hAaRe2mrvXk7oCfA6nOa8Tx8O-S4XeChwz47p3hTRkj7mQ7xH0ge1CIniltXTBQpfPgW9bR40Rs1RU4UnTQXXn0awqFLeIDU0aVdn9DIZxTanIuvR"/>
+<span class="font-title-md text-on-surface truncate">Maya Z.</span>
+</div>
+<div class="col-span-2 text-center font-label-sm text-secondary">51</div>
+<div class="col-span-2 text-right font-title-md text-primary">8,210</div>
+<div class="col-span-2 text-right font-label-sm text-tertiary-fixed-dim">89%</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container-lowest/20 backdrop-blur-2xl border-t border-white/5 shadow-[0_-4px_24px_rgba(0,0,0,0.8)]">
+<div class="flex justify-around items-center h-20 px-2 pb-safe w-full max-w-2xl mx-auto">
+<a class="flex flex-col items-center justify-center text-secondary/60 hover:text-primary transition-all active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary/60 hover:text-primary transition-all active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="emoji_events">emoji_events</span>
+<span class="font-label-sm text-label-sm">Leagues</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary-fixed-dim bg-white/10 rounded-full px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="font-label-sm text-label-sm">Leaderboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary/60 hover:text-primary transition-all active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+        // Micro-interactions for glass rows
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Add ambient glow following the scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            document.body.style.background = `radial-gradient(circle at ${50}% ${-scrolled * 0.1}%, #171f33 0%, #060e20 100%)`;
+        });
+    </script>
+</body></html>
